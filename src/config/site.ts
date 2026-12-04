@@ -20,7 +20,8 @@ export interface Service {
 
 export const site = {
   name: 'MAYA',
-  instagram: 'https://www.instagram.com/santekhnik_cherkasy/',
+  instagram: 'https://www.instagram.com/santekhnik_cherkasyy?gwpx=bG52NDlnZ2Y2ZHpn',
+  tiktok: 'https://www.tiktok.com/@santekhnik_cherkasyy?_r=1&_t=ZS-9BxPNiRyEMO',
   facebook: 'https://www.facebook.com/share/1EZmMcEYK9/?mibextid=wwXIfr',
   threads: 'https://www.threads.com/@santekhnik_cherkasy?igshid=NTc4MTIwNjQ2YQ==',
   tagline: 'Сантехніка, електрика і сонячні панелі',
@@ -31,7 +32,7 @@ export const site = {
   domain: 'https://santehnik-cherkasy.com',
 
   /** Номер, на якому відкривається чат Viber (може відрізнятися від номерів для дзвінків). */
-  viber: '+380734010948',
+  viber: '+380970069267',
 
   /**
    * ID потоку Google Analytics 4. Сайт його нікуди не підключає напряму — це лише
@@ -75,7 +76,7 @@ export const site = {
       { name: 'Андрій', display: '098 936 61 51', e164: '+380989366151' },
       { name: 'Андрій', display: '093 468 05 02', e164: '+380934680502' },
     ] satisfies Phone[],
-    oles: { name: 'Диспетчер', display: '073 401 09 48', e164: '+380734010948' } satisfies Phone,
+    oles: { name: 'Диспетчер', display: '097 006 92 67', e164: '+380970069267' } satisfies Phone,
   },
 };
 

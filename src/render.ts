@@ -324,6 +324,7 @@ function footer(): string {
       <p class="foot-h">Соцмережі</p>
       <p>
         <a href="${esc(site.instagram)}" target="_blank" rel="noopener noreferrer">Instagram</a>
+        · <a href="${esc(site.tiktok)}" target="_blank" rel="noopener noreferrer">TikTok</a>
         · <a href="${esc(site.facebook)}" target="_blank" rel="noopener noreferrer">Facebook</a>
         · <a href="${esc(site.threads)}" target="_blank" rel="noopener noreferrer">Threads</a>
         ${site.telegramChannel ? ` · <a href="${esc(site.telegramChannel)}" target="_blank" rel="noopener noreferrer">Telegram-канал</a>` : ''}
@@ -367,7 +368,7 @@ export function headExtra(): string {
       { '@type': 'City', name: 'Черкаси' },
       { '@type': 'AdministrativeArea', name: 'Черкаська область' },
     ],
-    sameAs: [site.instagram, site.facebook, site.threads, ...(site.telegramChannel ? [site.telegramChannel] : [])],
+    sameAs: [site.instagram, site.tiktok, site.facebook, site.threads, ...(site.telegramChannel ? [site.telegramChannel] : [])],
     makesOffer: services
       .filter((x) => x.category !== 'solar' || site.flags.solarConfirmed)
       .map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.title, description: x.description } })),
