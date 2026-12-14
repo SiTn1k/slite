@@ -64,10 +64,7 @@ export const site = {
   formEndpoint: '',
 
   flags: {
-    // TO CONFIRM WITH OWNER: чи показувати номер Олеся (електрика).
-    showOlesPhone: true,
-    // TO CONFIRM WITH OWNER: чи підтверджені послуги із сонячних панелей.
-    // false = показуємо лише коротку нейтральну картку без переліку послуг.
+    showOlesPhone: false,
     solarConfirmed: false,
   },
 
