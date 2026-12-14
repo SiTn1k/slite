@@ -10,9 +10,9 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
 export const meta = {
-  title: `Сантехнік та електрик у Черкасах — виклик | ${site.name}`,
+  title: `Сантехнік, електрик, плиточні та штукатурні роботи в Черкасах | ${site.name}`,
   description:
-    'Сантехнічні та електромонтажні роботи в Черкасах і області: ремонт труб, бойлерів, проводки та електрощитів. Зателефонуйте, щоб обговорити виїзд і вартість.',
+    'Сантехнічні, електромонтажні, плиточні, гіпсокартонні та штукатурні роботи в Черкасах і області. Зателефонуйте, щоб обговорити виїзд і вартість.',
 };
 
 const phones = visiblePhones();
@@ -72,8 +72,8 @@ function hero(): string {
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title"><span class="trade trade-water">Сантехнік</span> та <span class="trade trade-bolt">електрик</span> у Черкасах</h1>
-      <p class="lead">Монтаж, заміна й ремонт сантехніки та електрики для квартир і будинків у Черкасах та області. Зателефонуйте, опишіть завдання — обговоримо деталі й вартість.</p>
+      <h1 id="hero-title"><span class="trade trade-water">Сантехнік</span>, <span class="trade trade-bolt">електрик</span> та <span class="trade trade-tile">ремонтні роботи</span> у Черкасах</h1>
+      <p class="lead">Сантехніка, електрика, укладання плитки, гіпсокартон та штукатурка — для квартир і будинків у Черкасах та області. Зателефонуйте, опишіть завдання — обговоримо деталі й вартість.</p>
       <div class="cta-row">${callBtn('btn btn-yellow btn-lg')}<a class="btn btn-outline btn-lg" href="#price">Дізнатися вартість</a></div>
       <div class="phone-list" aria-label="Телефони">${phoneLinks('phone-link')}</div>
       <div class="cta-row msgr" aria-label="Месенджери">${messengerLinks('btn btn-navy')}</div>
@@ -130,8 +130,8 @@ function servicesSection(): string {
 <section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <h2 id="services-title">Послуги</h2>
-    <p class="section-lead">Три напрямки. Оберіть потрібний і дізнайтеся вартість.</p>
-    ${(['plumbing', 'electrical', 'solar'] as CategoryId[]).map(group).join('')}
+    <p class="section-lead">Шість напрямків. Оберіть потрібний і дізнайтеся вартість.</p>
+    ${(['plumbing', 'electrical', 'solar', 'tiling', 'drywall', 'plastering'] as CategoryId[]).map(group).join('')}
   </div>
 </section>`;
 }
@@ -192,6 +192,9 @@ function priceSection(): string {
           <option value="">Оберіть напрямок</option>
           <option value="plumbing">Сантехніка</option>
           <option value="electrical">Електрика</option>
+          <option value="tiling">Плиточні роботи</option>
+          <option value="drywall">Гіпсокартон</option>
+          <option value="plastering">Штукатурні роботи</option>
           <option value="solar">Сонячні панелі</option>
           <option value="other">Інше</option>
         </select>
@@ -221,7 +224,7 @@ function gallerySection(): string {
 <section class="section" id="gallery" aria-labelledby="gallery-title">
   <div class="wrap">
     <h2 id="gallery-title">${WORK_TITLE}</h2>
-    <p class="section-lead">Фото й відео з реальних об’єктів у Черкасах: від початку робіт до результату.</p>
+    <p class="section-lead">Фото й відео з реальних об'єктів у Черкасах: від початку робіт до результату.</p>
     <div class="filters" role="group" aria-label="Фільтр робіт">
       <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Усі</button>
       <button type="button" class="chip" data-filter="result" aria-pressed="false">Виконані роботи</button>
@@ -232,10 +235,24 @@ function gallerySection(): string {
     <ul class="gallery">
       ${works
         .map(
-          (w, i) => `<li data-stage="${w.stage}"><button type="button" class="work" data-i="${i}" aria-label="${esc(w.title)}: відкрити ${w.kind === 'video' ? 'відео' : 'фото'}">
-        <img src="work/${w.kind === 'video' ? `posters/${w.file}.webp` : `${w.file}.jpg`}" width="360" height="640" loading="lazy" decoding="async" alt="">
+          (w, i) => w.kind === 'video'
+            ? `<li data-stage="${w.stage}" class="work-item">
+        <div class="work-card" data-i="${i}">
+          <div class="work-thumb" role="button" tabindex="0" aria-label="${esc(w.title)}: натисніть, щоб відтворити відео">
+            <img src="work/posters/${w.file}.webp" width="360" height="640" loading="lazy" decoding="async" alt="">
+            <span class="badge badge-${w.stage}">${w.stage === 'result' ? 'Виконано' : 'Процес'}</span>
+            ${play}<span class="dur">${w.duration}</span>
+            <span class="cap"><strong>${esc(w.title)}</strong><span>${esc(w.text)}</span></span>
+          </div>
+          <div class="work-video" hidden>
+            <video src="work/${w.file}.mp4" poster="work/posters/${w.file}.webp" controls playsinline preload="none" style="width:100%;border-radius:18px;display:block;background:#000;aspect-ratio:9/16;"></video>
+            <button type="button" class="work-close-video" aria-label="Закрити відео">${icon('close', 20)} Закрити</button>
+          </div>
+        </div>
+      </li>`
+            : `<li data-stage="${w.stage}" class="work-item"><button type="button" class="work" data-i="${i}" aria-label="${esc(w.title)}: відкрити фото">
+        <img src="work/${w.file}.jpg" width="360" height="640" loading="lazy" decoding="async" alt="">
         <span class="badge badge-${w.stage}">${w.stage === 'result' ? 'Виконано' : 'Процес'}</span>
-        ${w.kind === 'video' ? `${play}<span class="dur">${w.duration}</span>` : ''}
         <span class="cap"><strong>${esc(w.title)}</strong><span>${esc(w.text)}</span></span>
       </button></li>`,
         )
@@ -243,7 +260,7 @@ function gallerySection(): string {
     </ul>
     <button type="button" class="car-btn car-next" aria-label="Наступні роботи">›</button>
     </div>
-    <dialog class="lightbox" id="lightbox" aria-label="Перегляд роботи">
+    <dialog class="lightbox" id="lightbox" aria-label="Перегляд фото">
       <div class="lb-stage"></div>
       <p class="lb-cap"></p>
       <button type="button" class="lb-btn lb-close" aria-label="Закрити">${icon('close')}</button>
@@ -260,7 +277,7 @@ function areaSection(): string {
   <div class="wrap area">
     <div>
       <h2 id="area-title">Працюємо в Черкасах та області</h2>
-      <p class="section-lead">Потрібен сантехнік у Черкасах, електрик у Черкасах чи встановлення сонячних панелей у Черкаській області? Зателефонуйте, щоб підтвердити, чи зможемо виконати роботу за вашою адресою.</p>
+      <p class="section-lead">Потрібен сантехнік, електрик, майстер з укладання плитки, гіпсокартону чи штукатурки у Черкасах? Зателефонуйте, щоб підтвердити виїзд за вашою адресою.</p>
     </div>
     ${callBtn('btn btn-yellow btn-lg')}
   </div>
@@ -291,8 +308,8 @@ function finalCta(): string {
   return `
 <section class="final" id="contacts" aria-labelledby="final-title">
   <div class="wrap final-inner">
-    <h2 id="final-title">Потрібен сантехнік, електрик чи сонячні панелі?</h2>
-    <p>Зателефонуйте, опишіть завдання та дізнайтеся орієнтовну вартість робіт.</p>
+    <h2 id="final-title">Потрібен сантехнік, електрик чи ремонтні роботи?</h2>
+    <p>Сантехніка, електрика, плитка, гіпсокартон, штукатурка — зателефонуйте, опишіть завдання та дізнайтеся орієнтовну вартість.</p>
     <div class="cta-row">
       ${phones
         .map(

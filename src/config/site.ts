@@ -1,6 +1,6 @@
 // Єдине джерело правди для сайту. Телефони, бренд, послуги й прапорці правляться тільки тут.
 
-export type CategoryId = 'plumbing' | 'electrical' | 'solar';
+export type CategoryId = 'plumbing' | 'electrical' | 'solar' | 'tiling' | 'drywall' | 'plastering';
 
 export interface Phone {
   name: string;
@@ -24,7 +24,7 @@ export const site = {
   tiktok: 'https://www.tiktok.com/@santekhnik_cherkasyy?_r=1&_t=ZS-9BxPNiRyEMO',
   facebook: 'https://www.facebook.com/share/1EZmMcEYK9/?mibextid=wwXIfr',
   threads: 'https://www.threads.com/@santekhnik_cherkasy?igshid=NTc4MTIwNjQ2YQ==',
-  tagline: 'Сантехніка, електрика і сонячні панелі',
+  tagline: 'Сантехніка, електрика, плиточні, гіпсокартон і штукатурні роботи',
   area: 'Черкаси та Черкаська область',
   areaShort: 'по місту та області',
 
@@ -84,6 +84,9 @@ export const categories: Record<CategoryId, { title: string; lead: string; icon:
   plumbing: { title: 'Сантехніка', lead: 'Монтаж, заміна та підключення в квартирі й будинку.', icon: 'drop' },
   electrical: { title: 'Електрика', lead: 'Електромонтаж, проводка, щити, розетки й світло.', icon: 'bolt' },
   solar: { title: 'Сонячні панелі', lead: 'Зателефонуйте, щоб обговорити завдання.', icon: 'sun' },
+  tiling: { title: 'Плиточні роботи', lead: 'Укладання плитки та керамограніту на стіни й підлогу.', icon: 'tiles' },
+  drywall: { title: 'Гіпсокартон', lead: 'Монтаж гіпсокартонних конструкцій: стелі, стіни, ніші.', icon: 'drywall' },
+  plastering: { title: 'Штукатурні роботи', lead: 'Машинна, ручна та цементно-піщана штукатурка стін.', icon: 'plaster' },
 };
 
 export const services: Service[] = [
@@ -105,6 +108,29 @@ export const services: Service[] = [
   { id: 'panels', category: 'electrical', title: 'Електрощити', description: 'Встановлення та заміна електрощитів.', icon: 'panel' },
   { id: 'fittings', category: 'electrical', title: 'Світильники, розетки, вимикачі', description: 'Встановлення та заміна світильників, розеток і вимикачів.', icon: 'socket' },
   { id: 'repair', category: 'electrical', title: 'Дрібний ремонт електрики', description: 'Ремонт електрики.', icon: 'wrench' },
+
+  // Плиточні роботи (з реклами MAYA)
+  { id: 'tile-standard', category: 'tiling', title: 'Укладання плитки', description: 'Стандартний формат 30×60 або 60×60 см — стіни та підлога.', icon: 'tiles' },
+  { id: 'tile-large', category: 'tiling', title: 'Великоформатний керамограніт', description: 'Плитка від 60×120 см і більше — складний монтаж.', icon: 'tiles' },
+  { id: 'tile-cut', category: 'tiling', title: 'Підрізка (запил) під 45°', description: 'Акуратна підрізка керамічної плитки та керамограніту.', icon: 'tiles' },
+  { id: 'tile-grout', category: 'tiling', title: 'Затирання швів', description: 'Цементною або епоксидною фугою.', icon: 'tiles' },
+  { id: 'tile-cutout', category: 'tiling', title: 'Вирізання отворів', description: 'Під розетки, труби та інші елементи.', icon: 'tiles' },
+
+  // Гіпсокартон (з реклами MAYA)
+  { id: 'drywall-ceiling', category: 'drywall', title: 'Гіпсокартон стельовий', description: 'Монтаж стельових гіпсокартонних конструкцій у 1 шар.', icon: 'drywall' },
+  { id: 'drywall-wall', category: 'drywall', title: 'Гіпсокартон стіновий', description: 'Монтаж стінових гіпсокартонних перегородок у 1 шар.', icon: 'drywall' },
+  { id: 'drywall-double', category: 'drywall', title: 'Гіпсокартон у 2 шари', description: 'Складні конструкції: ніші, короби, підвісні елементи.', icon: 'drywall' },
+  { id: 'drywall-insul', category: 'drywall', title: 'Монтаж утеплювача', description: 'Встановлення утеплювача під гіпсокартон.', icon: 'drywall' },
+  { id: 'drywall-putty', category: 'drywall', title: 'Шпаклювання та фарбування', description: 'Шпаклювання, фарбування, монтаж складних елементів.', icon: 'drywall' },
+
+  // Штукатурні роботи (з реклами MAYA)
+  { id: 'plaster-machine', category: 'plastering', title: 'Машинна штукатурка', description: 'Гіпсова машинна штукатурка стін.', icon: 'plaster' },
+  { id: 'plaster-hand', category: 'plastering', title: 'Ручна штукатурка стін', description: 'Традиційне нанесення штукатурки вручну.', icon: 'plaster' },
+  { id: 'plaster-cement', category: 'plastering', title: 'Цементно-піщана штукатурка', description: 'Штукатурка цементно-піщаним розчином.', icon: 'plaster' },
+  { id: 'plaster-prime', category: 'plastering', title: 'Ґрунтування стін', description: 'Підготовка поверхні перед штукатуркою.', icon: 'plaster' },
+  { id: 'plaster-beacons', category: 'plastering', title: 'Встановлення маяків', description: 'Встановлення маяків для рівної штукатурки.', icon: 'plaster' },
+  { id: 'plaster-mesh', category: 'plastering', title: 'Армування сіткою', description: 'Армування поверхні сіткою перед штукатуркою.', icon: 'plaster' },
+  { id: 'plaster-corners', category: 'plastering', title: 'Вирівнювання кутів та укосів', description: 'Акуратне вирівнювання кутів та укосів.', icon: 'plaster' },
 
   // Сонячні панелі: ЦІ ПОСЛУГИ НЕ ПІДТВЕРДЖЕНІ ВЛАСНИКОМ (solarConfirmed=false).
   // TO CONFIRM WITH OWNER: підтвердити або виправити перелік перед вмиканням прапорця.

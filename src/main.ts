@@ -71,9 +71,9 @@ const result = $('#form-result');
 function fillServices(cat: string) {
   if (!svcSel) return;
   const solarHidden = cat === 'solar' && !site.flags.solarConfirmed;
-  const list = cat === 'plumbing' || cat === 'electrical' || (cat === 'solar' && !solarHidden)
-    ? services.filter((s) => s.category === cat)
-    : [];
+  const hasServices = ['plumbing', 'electrical', 'tiling', 'drywall', 'plastering'].includes(cat)
+    || (cat === 'solar' && !solarHidden);
+  const list = hasServices ? services.filter((s) => s.category === cat) : [];
   const hint = !cat ? 'Спочатку оберіть напрямок' : cat === 'other' ? 'Опишіть завдання нижче' : 'Обговоримо по телефону';
   svcSel.replaceChildren(new Option(list.length ? 'Оберіть послугу' : hint, ''));
   list.forEach((s) => svcSel.add(new Option(s.title, s.id)));
@@ -153,9 +153,9 @@ form?.addEventListener('submit', async (e) => {
   }
 });
 
-// --- галерея робіт: фільтр і лайтбокс (відтворення починається у лайтбоксі) ---
+// --- галерея робіт: фільтр і inline-відео ---
 const filterBtns = document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]');
-const workItems = document.querySelectorAll<HTMLLIElement>('.gallery li');
+const workItems = document.querySelectorAll<HTMLLIElement>('.gallery .work-item');
 filterBtns.forEach((b) =>
   b.addEventListener('click', () => {
     filterBtns.forEach((x) => {
@@ -165,6 +165,34 @@ filterBtns.forEach((b) =>
     workItems.forEach((li) => (li.hidden = b.dataset.filter !== 'all' && li.dataset.stage !== b.dataset.filter));
   }),
 );
+
+// Inline відео: клік по постеру — показуємо відео всередині картки
+document.querySelectorAll<HTMLElement>('.work-thumb').forEach((thumb) => {
+  const card = thumb.closest<HTMLElement>('.work-card');
+  if (!card) return;
+  const videoWrap = card.querySelector<HTMLElement>('.work-video');
+  const video = videoWrap?.querySelector('video');
+  const closeBtn = videoWrap?.querySelector<HTMLButtonElement>('.work-close-video');
+
+  const openVideo = () => {
+    if (!videoWrap || !video) return;
+    thumb.style.display = 'none';
+    videoWrap.hidden = false;
+    video.play().catch(() => {});
+  };
+
+  const closeVideo = () => {
+    if (!videoWrap || !video) return;
+    video.pause();
+    video.currentTime = 0;
+    videoWrap.hidden = true;
+    thumb.style.display = '';
+  };
+
+  thumb.addEventListener('click', openVideo);
+  thumb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(); } });
+  closeBtn?.addEventListener('click', closeVideo);
+});
 
 // Карусель: стрілки, автопрокрутка кожні 6 с (пауза при наведенні, фокусі, дотику та відкритому лайтбоксі)
 const track_ = document.querySelector<HTMLUListElement>('.gallery');
@@ -204,33 +232,32 @@ if (track_) {
   }
 }
 
+// Лайтбокс — тільки для фото
 const lb = $<HTMLDialogElement>('#lightbox');
 if (lb) {
   const stage = lb.querySelector('.lb-stage')!;
   const cap = lb.querySelector('.lb-cap')!;
   let cur = 0;
-  const visible = () => [...workItems].filter((li) => !li.hidden).map((li) => li.querySelector<HTMLButtonElement>('.work')!);
+  // Тільки фото-кнопки (клас .work, без video)
+  const photoButtons = () => [...document.querySelectorAll<HTMLButtonElement>('.work')]
+    .filter((b) => {
+      const li = b.closest('li');
+      return !li?.hidden;
+    });
   const show = (btn: HTMLButtonElement) => {
-    cur = visible().indexOf(btn);
+    const list = photoButtons();
+    cur = list.indexOf(btn);
     const w = works[Number(btn.dataset.i)];
     stage.replaceChildren();
-    if (w.kind === 'video') {
-      const v = document.createElement('video');
-      v.src = `work/${w.file}.mp4`;
-      v.poster = `work/posters/${w.file}.webp`;
-      v.controls = v.autoplay = v.playsInline = true;
-      v.setAttribute('playsinline', '');
-      stage.append(v);
-    } else {
-      const img = document.createElement('img');
-      img.src = `work/${w.file}.jpg`;
-      img.alt = w.title;
-      stage.append(img);
-    }
+    const img = document.createElement('img');
+    img.src = `work/${w.file}.jpg`;
+    img.alt = w.title;
+    stage.append(img);
     cap.textContent = `${w.title}. ${w.text}`;
   };
   const step = (d: number) => {
-    const list = visible();
+    const list = photoButtons();
+    if (!list.length) return;
     show(list[(cur + d + list.length) % list.length]);
   };
   document.querySelectorAll<HTMLButtonElement>('.work').forEach((b) =>

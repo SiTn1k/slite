@@ -11,6 +11,9 @@
   --water: #1b7fc4;
   --solar: #2e9e6b;
   --solar-ink: #1f7a52;
+  --tile: #c0712a;
+  --drywall: #7c5cbf;
+  --plaster: #8a7050;
   --error: #b3261e;
   --focus: #1b7fc4;
   --radius: 16px;
@@ -161,6 +164,7 @@ h1 {
 .trade-water { --c: var(--water); animation-delay: 0.15s; }
 .trade-bolt { --c: var(--yellow); animation-delay: 0.45s; }
 .trade-sun { --c: var(--solar); animation-delay: 0.75s; }
+.trade-tile { --c: var(--tile); animation-delay: 0.75s; }
 @keyframes draw { from { background-size: 0 0.13em; } }
 
 .lead { font-size: clamp(1.1rem, 2.1vw, 1.3rem); max-width: 34em; color: var(--ink); }
@@ -206,6 +210,9 @@ h2 {
 }
 .group-electrical { --c: var(--yellow); --tint: #fff4b8; --on: var(--navy-dark); }
 .group-solar { --c: var(--solar); --tint: #ddf3e8; --on: #fff; }
+.group-tiling { --c: var(--tile); --tint: #faeee2; --on: #fff; }
+.group-drywall { --c: var(--drywall); --tint: #ede8f9; --on: #fff; }
+.group-plastering { --c: var(--plaster); --tint: #f2ede5; --on: #fff; }
 .group-head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; margin-bottom: 20px; }
 .group-head p { grid-column: 1 / -1; margin-top: 8px; max-width: 40em; }
 .group-icon {
@@ -443,6 +450,81 @@ input[aria-invalid='true'] { border-color: var(--error); }
 @media (min-width: 900px) {
   .mobile-bar { display: none; }
   body { padding-bottom: 0; }
+}
+
+/* ---------- inline video gallery ---------- */
+.work-item { flex: 0 0 72%; scroll-snap-align: start; }
+@media (min-width: 760px) { .work-item { flex-basis: calc((100% - 40px) / 3); } }
+@media (min-width: 1040px) { .work-item { flex-basis: calc((100% - 60px) / 4); } }
+.work-item[hidden] { display: none; }
+
+.work-card {
+  position: relative; border-radius: 18px; overflow: hidden;
+  box-shadow: var(--shadow); background: var(--navy-deep);
+}
+.work-thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden;
+  cursor: pointer; color: #fff; border-radius: 18px;
+}
+.work-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.work-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(3 30 52 / .88) 0%, rgb(3 30 52 / .1) 55%, transparent 75%); }
+.work-thumb:hover img { transform: scale(1.05); }
+.work-thumb:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.work-thumb .play {
+  position: absolute; z-index: 1; top: 50%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  display: grid; place-items: center; color: var(--navy-deep); background: rgb(255 214 0 / .95); border-radius: 50%;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .35); padding-left: 4px; transition: transform .2s;
+}
+.work-thumb:hover .play { transform: scale(1.12); }
+.work-thumb .dur { position: absolute; z-index: 1; top: 10px; right: 10px; padding: 2px 8px; font-size: .75rem; font-weight: 700; background: rgb(0 0 0 / .6); border-radius: 8px; }
+.work-thumb .badge { position: absolute; z-index: 1; top: 10px; left: 10px; }
+.work-thumb .cap { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 14px; display: grid; gap: 4px; line-height: 1.3; }
+.work-thumb .cap strong { font-size: 1rem; }
+.work-thumb .cap span { display: none; font-size: .85rem; opacity: .85; }
+@media (min-width: 760px) { .work-thumb .cap span { display: block; } }
+
+.work-video { padding: 10px 10px 0; background: var(--navy-deep); border-radius: 18px; }
+.work-video video { border-radius: 14px; }
+.work-close-video {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 10px; margin-top: 8px; border: 0; border-radius: 0 0 14px 14px;
+  font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+  background: rgb(255 255 255 / .08); color: #fff;
+  transition: background .15s;
+}
+.work-close-video:hover { background: rgb(255 255 255 / .18); }
+
+/* ---------- mobile optimizations ---------- */
+@media (max-width: 479px) {
+  /* Hero: менші відступи, менший текст кнопок */
+  .hero { padding-block: 24px 40px; }
+  h1 { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  .lead { font-size: 1rem; }
+
+  /* Послуги: карточки в 1 колонку на дуже малих екранах */
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { padding: 14px; }
+  h4 { font-size: 1rem; }
+
+  /* Галерея: повноширокі картки */
+  .work-item { flex-basis: 85%; }
+  .gallery { gap: 10px; }
+
+  /* Форма: більший розмір полів */
+  input, select, textarea { font-size: 16px; } /* запобігає zoom на iOS */
+
+  /* Секції: менші відступи */
+  .section { padding-block: clamp(36px, 6vw, 56px); }
+}
+
+@media (max-width: 359px) {
+  .cards { grid-template-columns: 1fr; }
+  .work-item { flex-basis: 92%; }
+}
+
+/* Запобігаємо zoom при фокусі на iOS (font-size >= 16px) */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: max(16px, 1rem); }
 }
 
 /* ---------- reduced motion ---------- */
