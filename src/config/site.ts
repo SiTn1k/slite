@@ -201,6 +201,15 @@ export const works: Work[] = [
   { file: 'client-14', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '1:18' },
   { file: 'client-16', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '2:39' },
   { file: 'client-17', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '0:28' },
+  { file: 'client-18', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '0:58' },
+  { file: 'client-19', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '0:31' },
+  { file: 'client-20', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '2:11' },
+  { file: 'client-21', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '1:18' },
+  { file: 'client-22', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '0:42' },
+  { file: 'client-23', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '1:57' },
+  { file: 'client-24', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '1:41' },
+  { file: 'client-25', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '0:49' },
+  { file: 'client-26', kind: 'video', stage: 'result', title: 'Сантехнічні роботи', text: 'Виконання сантехнічних робіт.', duration: '1:17' },
 ];
 
 /** Телефони для показу: порядок = порядок кнопок. */
