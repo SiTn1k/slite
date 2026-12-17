@@ -32,7 +32,7 @@ export const site = {
   domain: 'https://santehnik-cherkasy.com',
 
   /** Номер, на якому відкривається чат Viber (може відрізнятися від номерів для дзвінків). */
-  viber: '+380989366151',
+  viber: '+380970069267',
 
   /**
    * ID потоку Google Analytics 4. Сайт його нікуди не підключає напряму — це лише
@@ -58,7 +58,7 @@ export const site = {
   telegramChannel: 'https://t.me/santehnik_cherkasy',
 
   /** Нік особистого Telegram-акаунта для кнопки написання. */
-  telegramContact: 'alex12031986',
+  telegramContact: 'Albinnnap',
 
   /** Порожньо = форма не надсилається нікуди, лише дзвінок або Viber. Див. README, розділ "Форма". */
   formEndpoint: '',
